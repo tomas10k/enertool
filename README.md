@@ -18,6 +18,7 @@ Live at **[enertool.app](https://enertool.app)**. Built by Tomas Diez Canedo.
 | **Deals** | Growth rounds of $100M or more, and power deals (PPAs, offtakes, stakes) by hyperscalers and infrastructure developers. | Extracted from each day's news, deduplicated and matched to tracked companies. |
 | **Study** | A spaced repetition drill, plus visual Learn pages on the grid, storage and the players. | See [Study](#study-learn-then-recall). |
 
+![News: every brief, in full](docs/images/news.jpg)
 ![Companies](docs/images/companies.jpg)
 ![Deals from the news](docs/images/deals.jpg)
 
