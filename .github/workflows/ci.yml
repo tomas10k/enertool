@@ -1,0 +1,36 @@
+name: CI
+
+# Same gate as Vercel's `vercel-build` script: lint, typecheck, tests, build.
+# Vercel deploys through its Git integration and fails the deploy if the gate fails.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The build prerenders public pages, so it reads the database with the public, read only
+      # key (the same one every browser gets; RLS applies). No server secrets in CI. Fork pull
+      # requests get no secrets and fall back to placeholders.
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co' }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_placeholder_placeholder' }}
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      ALLOWED_EMAIL: owner@example.com
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx next build

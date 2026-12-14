@@ -1,0 +1,121 @@
+/* Study: one card at a time on the vellum sheet. The question sits on a dark panel,
+   options are big tappable cards, feedback is green or red with a plain verdict. */
+
+.study, .se {
+  --ok: #2F7D52; --ok-bg: #E7F2EA; --bad: #B5452F; --bad-bg: #F8E8E3; --flame: #D9772B;
+  --radius: 12px;
+}
+
+/* Top bar: streak, segmented progress, count */
+.st-top { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.st-streak { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: 14px; color: var(--ink-muted); background: var(--bg-vellum-subtle); }
+.st-streak.is-on { color: var(--flame); background: color-mix(in srgb, var(--flame) 12%, transparent); }
+.st-tag { padding: 5px 10px; border-radius: 999px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); background: var(--bg-vellum-subtle); }
+.st-segments { flex: 1; display: flex; gap: 4px; }
+.st-seg { flex: 1; height: 8px; border-radius: 4px; background: var(--border-hairline); transition: background 0.3s ease, transform 0.3s ease; }
+.st-seg.is-now { background: var(--ink-secondary); }
+.st-seg.is-right { background: var(--ok); }
+.st-seg.is-wrong { background: var(--bad); }
+.st-count { font-size: 13px; color: var(--ink-secondary); min-width: 36px; text-align: right; }
+
+/* Card */
+.sc-card { animation: sc-in 0.3s ease both; }
+@keyframes sc-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.sc-question { padding: 26px 28px 28px; border-radius: var(--radius); background: var(--ink-primary); color: var(--bg-vellum); margin-bottom: 16px; }
+.sc-topic { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; margin-bottom: 10px; }
+.sc-prompt { display: block; font-size: 24px; font-weight: 400; line-height: 1.32; letter-spacing: -0.015em; }
+
+.sc-options { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.sc-option {
+  width: 100%; display: flex; align-items: center; gap: 14px; padding: 15px 16px; text-align: left;
+  font-size: 17px; line-height: 1.4; color: var(--ink-primary); background: #FFFFFF;
+  border: 1.5px solid var(--border-hairline); border-radius: var(--radius); box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+  transition: border-color 0.15s, background 0.2s, transform 0.12s, opacity 0.2s; touch-action: manipulation; cursor: pointer;
+}
+.sc-option:not(:disabled):hover { border-color: var(--ink-primary); transform: translateY(-1px); }
+.sc-option:not(:disabled):active { transform: scale(0.985); }
+.sc-option:focus-visible { outline: 2px solid var(--ink-primary); outline-offset: 2px; }
+.sc-option:disabled { cursor: default; }
+.sc-letter {
+  flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-plex-mono), monospace; font-size: 13px; color: var(--ink-secondary); background: var(--bg-vellum-subtle);
+}
+.sc-option.is-right { border-color: var(--ok); background: var(--ok-bg); animation: sc-pop 0.32s ease; }
+.sc-option.is-right .sc-letter { color: #FFFFFF; background: var(--ok); }
+.sc-option.is-wrong { border-color: var(--bad); background: var(--bad-bg); animation: sc-shake 0.34s ease; }
+.sc-option.is-wrong .sc-letter { color: #FFFFFF; background: var(--bad); }
+.sc-option.is-dim { opacity: 0.4; }
+@keyframes sc-pop { 50% { transform: scale(1.02); } }
+@keyframes sc-shake { 20% { transform: translateX(-6px); } 60% { transform: translateX(6px); } }
+
+/* Feedback panel */
+.sc-feedback { margin-top: 16px; padding: 18px 20px 20px; border-radius: var(--radius); border-left: 5px solid; animation: sc-in 0.25s ease both; }
+.sc-feedback.is-right { background: var(--ok-bg); border-color: var(--ok); }
+.sc-feedback.is-wrong { background: var(--bad-bg); border-color: var(--bad); }
+.sc-feedback.is-neutral { background: var(--bg-vellum-subtle); border-color: var(--ink-secondary); }
+.sc-verdict { font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+.is-right > .sc-verdict { color: var(--ok); }
+.is-wrong > .sc-verdict { color: var(--bad); }
+.sc-why { font-size: 15.5px; line-height: 1.55; color: var(--ink-primary); }
+.sc-source { font-size: 11px; letter-spacing: 0.03em; color: var(--ink-muted); margin-top: 8px; }
+
+.sc-actions { display: flex; gap: 10px; margin-top: 18px; }
+.sc-actions.is-center { justify-content: center; }
+.sc-btn {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px;
+  font-size: 17px; font-weight: 500; border-radius: var(--radius); border: 1.5px solid transparent; cursor: pointer;
+  transition: transform 0.12s, opacity 0.15s; touch-action: manipulation;
+}
+.sc-actions.is-center .sc-btn { flex: 0 1 260px; }
+.sc-btn:active { transform: scale(0.97); }
+.sc-btn:focus-visible { outline: 2px solid var(--ink-primary); outline-offset: 2px; }
+.sc-btn.is-go { color: #FFFFFF; background: var(--ok); }
+.sc-btn.is-go:hover { opacity: 0.9; }
+.sc-btn.is-ghost { color: var(--ink-primary); background: #FFFFFF; border-color: var(--border-hairline); }
+.sc-btn.is-ghost:hover { border-color: var(--ink-primary); }
+.sc-btn.is-miss { color: #FFFFFF; background: var(--bad); }
+.sc-flag { display: block; margin: 14px auto 0; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+.sc-flag:hover { color: var(--bad); }
+
+/* Recall: a card that turns over on tap */
+.sc-flip { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; perspective: 1400px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-flip.is-turned { cursor: default; }
+.sc-flip-inner { position: relative; display: grid; transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transform-style: preserve-3d; }
+.sc-flip.is-turned .sc-flip-inner { transform: rotateY(180deg); }
+.sc-face { grid-area: 1 / 1; display: flex; flex-direction: column; min-height: 220px; padding: 26px 28px; border-radius: var(--radius); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sc-front { background: var(--ink-primary); color: var(--bg-vellum); }
+.sc-back { transform: rotateY(180deg); background: #FFFFFF; border: 1.5px solid var(--ok); color: var(--ink-primary); }
+.sc-tap { margin-top: auto; padding-top: 22px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+.sc-answer { display: block; font-size: 19px; line-height: 1.5; }
+.sc-hook { display: block; margin-top: 12px; font-size: 16px; font-style: italic; color: var(--ok); }
+
+.sc-skeleton { height: 360px; border-radius: var(--radius); background: var(--bg-vellum-subtle); animation: sc-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes sc-pulse { from { opacity: 0.6; } to { opacity: 1; } }
+.study-error { margin-top: 14px; font-size: 13px; color: var(--bad); }
+
+/* End of session */
+.se { text-align: center; animation: sc-in 0.3s ease both; }
+.se-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.se-score { font-size: 84px; line-height: 1.05; letter-spacing: -0.04em; margin: 6px 0; }
+.se-score span { font-size: 36px; color: var(--ink-muted); }
+.se-streak { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; color: var(--flame); }
+.se-next { margin-top: 8px; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-secondary); }
+.mastery { text-align: left; margin: 30px 0 6px; padding-top: 22px; border-top: 1px solid var(--border-hairline); }
+.mastery-row { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 14px; padding: 7px 0; }
+.mastery-label { font-size: 15px; }
+.mastery-bar { position: relative; height: 10px; border-radius: 5px; background: var(--bg-vellum-subtle); overflow: hidden; }
+.mastery-seen, .mastery-done { position: absolute; inset: 0 auto 0 0; border-radius: 5px; transition: width 0.6s ease; }
+.mastery-seen { background: color-mix(in srgb, var(--ok) 28%, transparent); }
+.mastery-done { background: var(--ok); }
+.mastery-count { font-size: 12px; text-align: right; color: var(--ink-secondary); }
+
+@media (max-width: 640px) {
+  .sc-question, .sc-face { padding: 22px 20px; }
+  .sc-prompt { font-size: 21px; }
+  .sc-option { font-size: 16px; padding: 13px 14px; }
+  .mastery-row { grid-template-columns: 110px 1fr 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-card, .sc-feedback, .se, .sc-option, .sc-flip-inner, .sc-skeleton { animation: none; transition: none; }
+}
+.st-note { font-size: 14px; color: var(--ink-secondary); margin: -6px 0 16px; }

@@ -1,0 +1,52 @@
+name: Home indicators
+
+# Updates the home page indicators (6 market cards, 6 power hubs) from Twelve Data,
+# FRED, ECB, GridStatus and ERCOT, and recomputes changes and 1Y ranges. Supabase
+# pg_cron starts it (migration 15: 6:30am and 1:45pm PT on weekdays, trigger=scheduler);
+# GitHub's own cron below is only a backup (it often runs hours late). A run is
+# idempotent (upserts by date and timestamp).
+
+on:
+  schedule:
+    - cron: "37 23 * * 1-5"
+    - cron: "37 13 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      trigger:
+        description: "Who started the run (scheduler or manual)"
+        required: false
+        default: manual
+      backfill:
+        description: "Backfill about 13 months of history"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indicators
+  cancel-in-progress: false
+
+jobs:
+  indicators:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node scripts/update-indicators.ts ${{ github.event.inputs.backfill == 'true' && '--backfill' || '' }}
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          GRIDSTATUS_API_KEY: ${{ secrets.GRIDSTATUS_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          ERCOT_USERNAME: ${{ secrets.ERCOT_USERNAME }}
+          ERCOT_PASSWORD: ${{ secrets.ERCOT_PASSWORD }}
+          ERCOT_SUBSCRIPTION_KEY: ${{ secrets.ERCOT_SUBSCRIPTION_KEY }}
