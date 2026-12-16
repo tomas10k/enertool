@@ -1,6 +1,6 @@
 # Enertool
 
-**A daily intelligence system for energy, climate tech and AI infrastructure.** Every weekday morning it reads about 300 newsletters and news feeds, sorts them with a classification model, writes a 1,500 word brief in the style of a New York Times newsletter, fact checks it, emails it and publishes it. Around that brief it keeps a tracker of the companies that matter, a feed of the deals that move money and power, live market indicators, and a spaced repetition study tool for learning how the US grid works.
+**A daily intelligence system for energy, climate tech and AI infrastructure.** Every weekday morning it reads a few hundred stories from newsletters and news feeds, sorts them with a classification model, writes a 1,500 word brief in the style of a New York Times newsletter, fact checks it, emails it and publishes it. Around that brief it keeps a tracker of the companies that matter, a feed of the deals that move money and power, live market indicators, and a spaced repetition study tool for learning how the US grid works.
 
 Live at **[enertool.app](https://enertool.app)**. Built by Tomas Diez Canedo.
 
@@ -14,7 +14,7 @@ Live at **[enertool.app](https://enertool.app)**. Built by Tomas Diez Canedo.
 | --- | --- | --- |
 | **Home** | S&P 500, USD/MXN, EUR/USD, US 10 year yield, Henry Hub gas, Brent, and next day power prices at 7 US hubs, plus a grid overview for each grid operator (load, net load, top fuel). Tap a card for its 1 year chart and an explainer. | A scheduled job pulls Twelve Data, FRED, ECB, GridStatus and EIA twice a weekday; FRED and ECB are automatic fallbacks. |
 | **News** | Every daily brief and Sunday roundup, in full, each item linked to its original article. | The pipeline below. |
-| **Companies** | About 230 growth stage companies across fusion, nuclear, geothermal, storage, batteries, developers, hydrogen, grid and AI compute: what they do, how it works, valuation, last round. | Imported from a PitchBook screen, then researched by Claude with web search; new companies are proposed from the news every day. |
+| **Companies** | About 230 growth stage companies across fusion, nuclear, geothermal, storage, batteries, developers, hydrogen, grid and AI compute: what they do, how it works, valuation, last round. | Imported from a private market data screen, then researched by Claude with web search; new companies are proposed from the news every day. |
 | **Deals** | Growth rounds of $100M or more, and power deals (PPAs, offtakes, stakes) by hyperscalers and infrastructure developers. | Extracted from each day's news, deduplicated and matched to tracked companies. |
 | **Study** | A spaced repetition drill, plus visual Learn pages on the grid, storage and the players. | See [Study](#study-learn-then-recall). |
 
