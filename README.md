@@ -59,7 +59,7 @@ flowchart LR
 
 Built for retention, not feature count. Learn pages come first (visual, every fact sourced), then a drill that schedules each card with FSRS, the algorithm behind modern spaced repetition.
 
-![Practice](docs/images/study-practice.jpg)
+![Practice: a scenario card, with the session's progress and streak](docs/images/study-practice.jpg)
 
 - **Practice.** New cards start as multiple choice; once a card is stable for 10 days it switches to recall (no options, then rate yourself). A wrong answer counts as Again, right but unsure as Hard, right and sure as Good. Every answer links to the Learn section that teaches it, and every Learn section ends with "Quiz me on this".
 - **Grid.** The power chain (generation, transmission, wholesale, distribution, retail) colored by who owns and who regulates each link; six steps of history from Edison to today; the four market models; a "check in" grid to test yourself; who owns what at the 7 biggest utilities and power producers; the bottlenecks; and the rules changing right now.
@@ -90,6 +90,18 @@ Built for retention, not feature count. Learn pages come first (visual, every fa
 | **Health** | Every pipeline run: what was ingested, sorted, written and sent, failures, and unknown newsletter senders. |
 | **Study** | Proposed updates to the Learn facts (approve or dismiss), flagged questions, and "leeches", cards missed 4 or more times. |
 | **Appearance** | The site palette and the background photo for each tab. |
+
+![Admin hub](docs/images/admin-hub.jpg)
+
+<table>
+  <tr>
+    <td width="58%"><img src="docs/images/proposals.jpg" alt="Proposals: companies found in the news, researched and waiting for approval"></td>
+    <td width="42%"><img src="docs/images/spend.jpg" alt="Spend: credit, spend to date and cost per stage"></td>
+  </tr>
+</table>
+
+![Health: every pipeline run, stage by stage](docs/images/health.jpg)
+![Study admin: proposed Learn fact updates to approve or dismiss](docs/images/admin-study.jpg)
 
 ---
 
