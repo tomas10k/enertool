@@ -68,12 +68,14 @@ Built for retention, not feature count. Learn pages come first (visual, every fa
 - **Stays current.** The "Today" facts live in the database. Every Sunday a check compares them with the week's briefs and proposes updates, each citing a link from a brief; nothing goes live until the owner approves it.
 - **Public, but personal.** Anyone can practice; only the owner's progress is saved.
 
+![The power chain: who owns and who regulates each link](docs/images/grid-chain.jpg)
 ![Grid history](docs/images/grid-history.jpg)
 ![Four market models](docs/images/grid-models.jpg)
+![Check in: guess each cell, then tap it](docs/images/grid-checkin.jpg)
 ![Who owns what](docs/images/grid-owners.jpg)
 ![Storage: duck curve, units and the duration ladder](docs/images/storage-ladder.jpg)
 ![How each storage technology works](docs/images/storage-techs.jpg)
-![The players](docs/images/players.jpg)
+![The players: leaders in each space, by valuation](docs/images/players.jpg)
 
 ---
 
